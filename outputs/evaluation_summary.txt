@@ -1,0 +1,42 @@
+==============================================================================
+CREDIT DEFAULT RISK ASSESSOR - MODEL EVALUATION SUMMARY
+==============================================================================
+Positive class (1): Default | Negative class (0): No Default
+False Positive (FP): Reliable borrower flagged as risky (lost good customer).
+False Negative (FN): Risky borrower predicted as safe (approved default).
+
+------------------------------------------------------------------------------
+1. VALIDATION SET THRESHOLD SELECTION (6,000 borrowers)
+------------------------------------------------------------------------------
+Validation ROC-AUC (Logistic Regression): 0.7190
+Dummy Baseline     acc=0.7788  prec=0.0000  rec=0.0000  f1=0.0000  TN=4673  FP=0  FN=1327  TP=0
+Threshold 0.30     acc=0.8023  prec=0.5673  rec=0.4476  f1=0.5004  TN=4220  FP=453  FN=733  TP=594
+Threshold 0.50     acc=0.8123  prec=0.7248  rec=0.2442  f1=0.3653  TN=4550  FP=123  FN=1003  TP=324
+Threshold 0.70     acc=0.7832  prec=0.6757  rec=0.0377  f1=0.0714  TN=4649  FP=24  FN=1277  TP=50
+Recommended threshold (from validation set): 0.30
+
+------------------------------------------------------------------------------
+2. UNSEEN TEST SET EVALUATION (6,000 borrowers)
+------------------------------------------------------------------------------
+Test ROC-AUC (Logistic Regression): 0.7080
+Test ROC-AUC (Dummy Baseline):      0.5000
+Dummy Baseline     acc=0.7788  prec=0.0000  rec=0.0000  f1=0.0000  TN=4673  FP=0  FN=1327  TP=0
+Threshold 0.30     acc=0.7988  prec=0.5569  rec=0.4424  f1=0.4931  TN=4206  FP=467  FN=740  TP=587
+Threshold 0.50     acc=0.8105  prec=0.6979  rec=0.2524  f1=0.3708  TN=4528  FP=145  FN=992  TP=335
+Threshold 0.70     acc=0.7867  prec=0.7527  rec=0.0528  f1=0.0986  TN=4650  FP=23  FN=1257  TP=70
+
+------------------------------------------------------------------------------
+3. LENDING DECISION TRADE-OFF INTERPRETATION
+------------------------------------------------------------------------------
+- Majority-class baseline achieves 0.7788 accuracy by predicting 0 for everyone, but has 0.0000 recall and misses all 1327 defaults (ROC-AUC = 0.5000).
+- At the default threshold (0.50), Logistic Regression reaches 0.8105 accuracy and 0.6979 precision, but misses 992 defaults (recall = 0.2524, FP = 145).
+- Lowering the threshold to 0.30 catches 587 defaults instead of 335 (recall improves from 0.2524 to 0.4424, reducing FN from 992 to 740), at the cost of increasing FP from 145 to 467 (F1 = 0.4931).
+- Raising the threshold to 0.70 minimizes false positives (FP = 23), but misses 1257 defaults (recall = 0.0528).
+- Recommendation: When approving a borrower who defaults (FN) is more costly than rejecting or manually reviewing a reliable borrower (FP), threshold 0.30 provides the strongest balance on this model.
+
+Generated files in outputs/:
+- outputs/evaluation_summary.txt
+- outputs/threshold_comparison.csv
+- outputs/roc_curve.png
+- outputs/confusion_matrices.png
+- outputs/threshold_comparison.png
